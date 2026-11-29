@@ -169,7 +169,8 @@ public class CustomToolManager {
                     if (type == Material.AIR || type == Material.BEDROCK || type == Material.BARRIER || type == Material.SPAWNER) {
                         continue;
                     }
-                    if (target.getHardness() < 0) continue;
+                                    if (type.getHardness() < 0) continue;
+                    
                     blocks.add(target);
                 }
             }
