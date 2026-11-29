@@ -448,7 +448,7 @@ public class SmartSpawnerManager {
         }
     }
 
-    private void generateCycleLoot(PlacedSpawnerData spawner, int minMobs, int maxMobs, int maxXp) {
+        private void generateCycleLoot(PlacedSpawnerData spawner, int minMobs, int maxMobs, int maxXp) {
         SpawnerMobConfig cfg = mobConfigs.get(spawner.mobType);
         if (cfg == null) return;
 
@@ -456,4 +456,38 @@ public class SmartSpawnerManager {
         int mobsPerSpawner = rng.nextInt(minMobs, maxMobs + 1);
         int totalRolls = mobsPerSpawner * Math.max(1, spawner.stackSize);
 
-        for (DropConfig drop : cfg.drop
+        for (DropConfig drop : cfg.drops) {
+            int totalAmt = 0;
+            for (int r = 0; r < totalRolls; r++) {
+                if (rng.nextDouble() <= drop.chance) {
+                    totalAmt += rng.nextInt(drop.minAmount, drop.maxAmount + 1);
+                }
+            }
+            if (totalAmt > 0) {
+                int current = spawner.storedItems.getOrDefault(drop.material, 0);
+                spawner.storedItems.put(drop.material, current + totalAmt);
+            }
+        }
+
+        if (cfg.xpPerMob > 0) {
+            long addXp = (long) totalRolls * cfg.xpPerMob;
+            spawner.storedXp = (int) Math.min(maxXp, (long) spawner.storedXp + addXp);
+        }
+    }
+
+    private boolean hasNearbyPlayer(Location loc, int range) {
+        if (loc == null || loc.getWorld() == null) return false;
+        double rangeSq = (double) range * range;
+        for (Player p : loc.getWorld().getPlayers()) {
+            if (p.getLocation().distanceSquared(loc) <= rangeSq) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private String toKey(Location loc) {
+        return loc.getWorld().getName() + ":" + loc.getBlockX() + ":" + loc.getBlockY() + ":" + loc.getBlockZ();
+    }
+}
+
