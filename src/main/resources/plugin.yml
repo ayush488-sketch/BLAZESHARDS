@@ -1,0 +1,26 @@
+name: BLAZESHARD
+version: 1.0.0
+main: com.ayush.blazeshard.BlazeShard
+api-version: '1.21'
+softdepend: [Vault, Essentials, LuckPerms, PvPManager, DecentHolograms]
+permissions:
+  blazeshard.admin:
+    description: Admin access for BLAZESHARD, AxAFKZone, and SmartSpawners
+    default: op
+commands:
+  blazeshard:
+    description: Main command for BLAZESHARD
+    usage: /<command> <help|reload|shards>
+    aliases: [shards, bs]
+  afkshop:
+    description: Open the Shards Shop GUI
+    usage: /<command>
+  axafkzone:
+    description: Manage AFK zones
+    usage: /<command> <wand|create|delete|list|reload>
+    aliases: [afkzone]
+  smartspawners:
+    description: Manage SmartSpawners
+    usage: /<command> <give|list|reload>
+    aliases: [ss, spawner, spawners]
+    
