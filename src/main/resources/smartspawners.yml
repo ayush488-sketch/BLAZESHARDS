@@ -1,0 +1,242 @@
+# SmartSpawner configuration inside BLAZESHARD
+
+language: en_US
+language_auto_detect: false
+gui_layout: default
+
+spawner_properties:
+  default:
+    min_mobs: 2
+    max_mobs: 4
+    range: 32
+    delay: 12s
+    max_storage_pages: 1
+    max_stored_exp: 100000000
+    max_stack_size: 64
+    sneak_stack: true
+    sneak_place: true
+    allow_exp_mending: true
+    protect_from_explosions: true
+
+spawner_break:
+  enabled: true
+  direct_to_inventory: false
+  required_tools:
+    - IRON_PICKAXE
+    - GOLDEN_PICKAXE
+    - DIAMOND_PICKAXE
+    - NETHERITE_PICKAXE
+    - STONE_PICKAXE
+    - COPPER_PICKAXE
+  durability_loss: 1
+  sneak_break: true
+  sell_and_xp_break: true
+  silk_touch:
+    required: true
+    level: 1
+
+natural_spawner:
+  breakable: false
+  convert_to_smart_spawner: false
+  spawn_mobs: true
+  protect_from_explosions: false
+
+hopper:
+  enabled: false
+  check_delay: 3s
+  stack_per_transfer: 5
+
+hologram:
+  enabled: false
+  offset_x: 0.5
+  offset_y: 1.6
+  offset_z: 0.5
+  alignment: CENTER
+  shadowed_text: true
+  see_through: false
+  transparent_background: false
+
+particle:
+  spawner_stack: true
+  spawner_activate: true
+  spawner_generate_loot: true
+
+database:
+  type: SQLITE
+  table-prefix: sspawner_
+  autosave-interval: 3m
+  sqlite-file: spawners.db
+  host: localhost
+  port: 3306
+  database: smartspawner
+  username: root
+  password: ""
+  pool-size: 10
+  server-name: server1
+  sync-across-servers: false
+  migrate-from-local: true
+
+performance:
+  loot_generation:
+    approximate_loot: true
+    approximation_threshold: 1000
+
+spawner_mobs:
+  ZOMBIE:
+    display-name: "&2&lZombie Spawner"
+    shop-slot: 10
+    cost: 300
+    xp: 10
+    drops:
+      rotten_flesh:
+        material: ROTTEN_FLESH
+        min: 2
+        max: 4
+        chance: 100.0
+      iron_ingot:
+        material: IRON_INGOT
+        min: 1
+        max: 1
+        chance: 8.0
+
+  SKELETON:
+    display-name: "&f&lSkeleton Spawner"
+    shop-slot: 11
+    cost: 400
+    xp: 10
+    drops:
+      bone:
+        material: BONE
+        min: 2
+        max: 4
+        chance: 100.0
+      arrow:
+        material: ARROW
+        min: 1
+        max: 3
+        chance: 80.0
+      bow:
+        material: BOW
+        min: 1
+        max: 1
+        chance: 4.0
+
+  SPIDER:
+    display-name: "&8&lSpider Spawner"
+    shop-slot: 12
+    cost: 400
+    xp: 10
+    drops:
+      string:
+        material: STRING
+        min: 2
+        max: 4
+        chance: 100.0
+      spider_eye:
+        material: SPIDER_EYE
+        min: 1
+        max: 1
+        chance: 18.0
+
+  CAVE_SPIDER:
+    display-name: "&3&lCave Spider Spawner"
+    shop-slot: 13
+    cost: 500
+    xp: 12
+    drops:
+      string:
+        material: STRING
+        min: 2
+        max: 4
+        chance: 100.0
+      spider_eye:
+        material: SPIDER_EYE
+        min: 1
+        max: 1
+        chance: 22.0
+
+  IRON_GOLEM:
+    display-name: "&7&lIron Golem Spawner"
+    shop-slot: 14
+    cost: 1000
+    xp: 20
+    drops:
+      iron_ingot:
+        material: IRON_INGOT
+        min: 2
+        max: 4
+        chance: 100.0
+      poppy:
+        material: POPPY
+        min: 1
+        max: 1
+        chance: 12.0
+
+  WITHER_SKELETON:
+    display-name: "&8&lWither Skeleton Spawner"
+    shop-slot: 15
+    cost: 1000
+    xp: 25
+    drops:
+      coal:
+        material: COAL
+        min: 1
+        max: 3
+        chance: 100.0
+      bone:
+        material: BONE
+        min: 1
+        max: 2
+        chance: 75.0
+      wither_skeleton_skull:
+        material: WITHER_SKELETON_SKULL
+        min: 1
+        max: 1
+        chance: 1.5
+
+  BLAZE:
+    display-name: "&6&lBlaze Spawner"
+    shop-slot: 16
+    cost: 900
+    xp: 20
+    drops:
+      blaze_rod:
+        material: BLAZE_ROD
+        min: 1
+        max: 2
+        chance: 100.0
+
+  ZOMBIFIED_PIGLIN:
+    display-name: "&d&lZombified Piglin Spawner"
+    shop-slot: 21
+    cost: 650
+    xp: 15
+    drops:
+      gold_nugget:
+        material: GOLD_NUGGET
+        min: 2
+        max: 5
+        chance: 100.0
+      rotten_flesh:
+        material: ROTTEN_FLESH
+        min: 1
+        max: 2
+        chance: 75.0
+      gold_ingot:
+        material: GOLD_INGOT
+        min: 1
+        max: 1
+        chance: 9.0
+
+  ENDERMAN:
+    display-name: "&5&lEnderman Spawner"
+    shop-slot: 23
+    cost: 900
+    xp: 20
+    drops:
+      ender_pearl:
+        material: ENDER_PEARL
+        min: 1
+        max: 2
+        chance: 100.0
+        
