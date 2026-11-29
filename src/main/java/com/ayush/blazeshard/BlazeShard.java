@@ -46,7 +46,8 @@ public class BlazeShard extends JavaPlugin {
             afkZoneManager.cleanup();
         }
         if (spawnerManager != null) {
-            spawnerManager.cleanup();
+                            spawnerManager.loadConfigAndData();
+            
         }
         if (shardsManager != null) {
             shardsManager.saveAll();
