@@ -448,7 +448,7 @@ public class SmartSpawnerManager {
         }
     }
 
-        private void generateCycleLoot(PlacedSpawnerData spawner, int minMobs, int maxMobs, int maxXp) {
+            private void generateCycleLoot(PlacedSpawnerData spawner, int minMobs, int maxMobs, int maxXp) {
         SpawnerMobConfig cfg = mobConfigs.get(spawner.mobType);
         if (cfg == null) return;
 
@@ -458,9 +458,11 @@ public class SmartSpawnerManager {
 
         for (DropConfig drop : cfg.drops) {
             int totalAmt = 0;
+            int minAmt = Math.min(drop.min, drop.max);
+            int maxAmt = Math.max(drop.min, drop.max);
             for (int r = 0; r < totalRolls; r++) {
                 if (rng.nextDouble() <= drop.chance) {
-                    totalAmt += rng.nextInt(drop.minAmount, drop.maxAmount + 1);
+                    totalAmt += rng.nextInt(minAmt, maxAmt + 1);
                 }
             }
             if (totalAmt > 0) {
@@ -469,9 +471,31 @@ public class SmartSpawnerManager {
             }
         }
 
-        if (cfg.xpPerMob > 0) {
-            long addXp = (long) totalRolls * cfg.xpPerMob;
+        if (cfg.xp > 0) {
+            long addXp = (long) totalRolls * cfg.xp;
             spawner.storedXp = (int) Math.min(maxXp, (long) spawner.storedXp + addXp);
+        }
+    }
+
+    private void syncBlockSpawnerType(Location loc, EntityType type) {
+        if (loc == null || loc.getWorld() == null || type == null) return;
+        if (loc.getBlock().getState() instanceof org.bukkit.block.CreatureSpawner cs) {
+            cs.setSpawnedType(type);
+            cs.update(true);
+        }
+    }
+
+    private void spawnParticle(Location loc, String particleName, org.bukkit.Particle fallback) {
+        if (loc == null || loc.getWorld() == null) return;
+        org.bukkit.Particle p = fallback;
+        if (particleName != null && !particleName.isBlank()) {
+            try {
+                p = org.bukkit.Particle.valueOf(particleName.trim().toUpperCase(java.util.Locale.ROOT));
+            } catch (IllegalArgumentException ignored) {
+            }
+        }
+        if (p != null) {
+            loc.getWorld().spawnParticle(p, loc.clone().add(0.5, 0.5, 0.5), 12, 0.35, 0.35, 0.35, 0.02);
         }
     }
 
@@ -489,5 +513,5 @@ public class SmartSpawnerManager {
     private String toKey(Location loc) {
         return loc.getWorld().getName() + ":" + loc.getBlockX() + ":" + loc.getBlockY() + ":" + loc.getBlockZ();
     }
-}
-
+            }
+                    
