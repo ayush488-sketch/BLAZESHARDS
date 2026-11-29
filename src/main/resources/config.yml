@@ -1,0 +1,41 @@
+prefix: "&5&l[BLAZESHARD] &r"
+
+placeholders:
+  afk-active: "&a&lAFK &7(&d%seconds%s&7)"
+  afk-inactive: "&7Not AFK"
+  no-zone: "&7None"
+
+shop:
+  title: "&8&lAFK SHARDS SHOP &7- &5✦"
+  rows: 4
+  filler-material: PURPLE_STAINED_GLASS_PANE
+  broadcast-special-buy: "&5&l[BLAZESHARD] &d%player% &fhas just bought %item%&f!"
+
+weapons:
+  expire-days: 30
+  amethyst-pickaxe:
+    enabled: true
+    slot: 29
+    price: 2500
+    name: "&5&lAMETHYST DRILL NETHERITE PICKAXE"
+    lore:
+      - "&7Mines a &d3x3 &7area automatically!"
+      - "&7Disabled during PvP combat."
+      - "&eExpires in: &f%time_left%"
+  amethyst-axe:
+    enabled: true
+    slot: 33
+    price: 2000
+    name: "&5&lAMETHYST AXE"
+    lore:
+      - "&7Chops down an &dentire tree &7including leaves!"
+      - "&7Disabled during PvP combat."
+      - "&eExpires in: &f%time_left%"
+
+messages:
+  no-permission: "&cYou do not have permission to do that!"
+  not-enough-shards: "&cYou need &e%cost% Shards &cto buy this! (You have &d%shards%&c)"
+  purchased: "&aSuccessfully bought %item% &afor &d%cost% Shards&a!"
+  tool-expired: "&cYour %item% &chas expired after 30 days and shattered!"
+  reloaded: "&aAll BLAZESHARD configs (config.yml, axafkzone.yml, smartspawners.yml) reloaded!"
+  
