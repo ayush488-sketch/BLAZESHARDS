@@ -472,8 +472,10 @@ public class SmartSpawnerManager {
             }
         }
 
-        if (cfg.xp > 0) {
-            long addXp = (long) totalRolls * cfg.xp;
+                if (cfg.xpPerCycle > 0) {
+                                  
+                        long addXp = (long) totalRolls * cfg.xpPerCycle;
+                    
             spawner.storedXp = (int) Math.min(maxXp, (long) spawner.storedXp + addXp);
         }
     }
